@@ -96,7 +96,7 @@ run:
 
 .PHONY: docker
 docker:
-	docker buildx build -t spiceai-rust:local-dev .
+	docker buildx build --platform linux/arm64 -t spiceai-rust:local-dev .
 
 .PHONY: docker-run
 docker-run:
