@@ -81,6 +81,7 @@ datafusion-common = "46"
 datafusion-execution = "46"
 datafusion-expr = "46"
 datafusion-datasource = "46"
+datafusion-optimizer = "46"
 datafusion-federation = "0.1"
 datafusion-federation-sql = { git = "https://github.com/spiceai/datafusion-federation.git", rev = "a4c752a172904a0c214fc37ab2d62e907eb16c8f" } # spiceai-46
 datafusion-functions-json = "0.46"
@@ -187,11 +188,12 @@ arrow-schema = { git = "https://github.com/spiceai/arrow-rs.git", rev = "0aa49f3
 arrow-select = { git = "https://github.com/spiceai/arrow-rs.git", rev = "0aa49f3e9f245eb529a5a1db8f2af606c40a8b9a" } # spiceai-54.3.1
 arrow-string = { git = "https://github.com/spiceai/arrow-rs.git", rev = "0aa49f3e9f245eb529a5a1db8f2af606c40a8b9a" } # spiceai-54.3.1
 
-datafusion = { git = "https://github.com/spiceai/datafusion.git", rev = "987d143985657065c8fc4d3d347a2010fbf36fe4" }            # spiceai-46
-datafusion-common = { git = "https://github.com/spiceai/datafusion.git", rev = "987d143985657065c8fc4d3d347a2010fbf36fe4" }     # spiceai-46
-datafusion-execution = { git = "https://github.com/spiceai/datafusion.git", rev = "987d143985657065c8fc4d3d347a2010fbf36fe4" }  # spiceai-46
-datafusion-expr = { git = "https://github.com/spiceai/datafusion.git", rev = "987d143985657065c8fc4d3d347a2010fbf36fe4" }       # spiceai-46
-datafusion-datasource = { git = "https://github.com/spiceai/datafusion.git", rev = "987d143985657065c8fc4d3d347a2010fbf36fe4" } # spiceai-46
+datafusion = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" }           # spiceai-46
+datafusion-common = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" }    # spiceai-46
+datafusion-execution = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" } # spiceai-46
+datafusion-expr = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" }      # spiceai-46
+datafusion-optimizer = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" }      # spiceai-46
+datafusion-datasource = { git = "https://github.com/hstack/arrow-datafusion.git", branch = "spice-branch-46" }      # spiceai-46
 
 datafusion-federation = { git = "https://github.com/spiceai/datafusion-federation.git", rev = "a4c752a172904a0c214fc37ab2d62e907eb16c8f" } # spiceai-46
 datafusion-table-providers = { git = "https://github.com/datafusion-contrib/datafusion-table-providers.git", rev = "dddeb8cf1c0b12968cb599aa22497920b3eadfdc" } # spiceai
