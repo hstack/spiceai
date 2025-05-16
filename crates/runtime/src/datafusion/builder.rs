@@ -67,7 +67,7 @@ pub struct DataFusionBuilder {
 }
 
 pub(crate) fn get_df_default_config() -> SessionConfig {
-    let mut df_config = SessionConfig::new();
+    let mut df_config = SessionConfig::from_env().unwrap();
 
     // Prevents DataFusion from lowercasing identifiers, i.e. "SELECT MyColumn FROM my_table" would be "SELECT mycolumn FROM mytable" without this.
     // This improves the UX for data sources where column names are case-sensitive, since they no longer need to be quoted.
