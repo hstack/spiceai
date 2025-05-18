@@ -188,6 +188,15 @@ impl Query {
 
             let df = DataFrame::new(session, plan);
 
+            let lp = df.clone().into_optimized_plan().unwrap();
+            tracing::debug!("\n=== LOGICAL\n {}", lp.display_indent());
+
+            let pp = df.clone().create_physical_plan().await.unwrap();
+            let ff = datafusion::physical_plan::displayable(pp.as_ref())
+                .indent(true)
+                .to_string();
+            tracing::debug!("\n=== PHYSICAL\n {}", ff);
+
             let df_schema: SchemaRef = Arc::clone(df.schema().inner());
 
             let res_stream: SendableRecordBatchStream = match df.execute_stream().await {
