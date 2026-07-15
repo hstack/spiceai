@@ -58,6 +58,7 @@ pub mod catalog_provider;
 pub mod cayenne_catalog;
 pub mod metadata;
 pub mod metastore;
+#[cfg(feature = "optimizer-rules")]
 pub mod optimizer_rules;
 pub mod provider;
 

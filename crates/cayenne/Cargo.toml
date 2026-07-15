@@ -33,7 +33,7 @@ hash-index = { path = "../hash-index" }
 object_store = { workspace = true }
 parking_lot = { workspace = true }
 roaring = { workspace = true }
-runtime-datafusion = { path = "../runtime-datafusion" }
+runtime-datafusion = { path = "../runtime-datafusion", optional = true }
 runtime-table-partition = { path = "../runtime-table-partition", optional = true }
 rusqlite = { workspace = true }
 serde = { workspace = true }
@@ -62,6 +62,7 @@ aegis = { version = "0.9.3", default-features = false, features = [
 default = []
 turso = ["dep:turso"]
 partition-table-provider = ["dep:runtime-table-partition"]
+optimizer-rules = ["dep:runtime-datafusion"]
 
 [dev-dependencies]
 criterion = { version = "0.7", features = ["html_reports"] }

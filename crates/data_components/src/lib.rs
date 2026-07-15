@@ -37,9 +37,11 @@ pub mod duckdb;
 pub mod ducklake;
 #[cfg(feature = "dynamodb")]
 pub mod dynamodb;
+#[cfg(feature = "flight")]
 pub mod flight;
 #[cfg(feature = "flightsql")]
 pub mod flightsql;
+#[cfg(feature = "iceberg")]
 pub mod iceberg;
 #[cfg(any(feature = "debezium", feature = "kafka"))]
 pub mod kafka;
@@ -69,6 +71,7 @@ pub mod sharepoint;
 pub mod snowflake;
 #[cfg(feature = "spark_connect")]
 pub mod spark_connect;
+#[cfg(feature = "spice_cloud")]
 pub mod spice_cloud;
 #[cfg(feature = "sqlite")]
 pub mod sqlite;

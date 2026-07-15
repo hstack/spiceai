@@ -40,7 +40,7 @@ datafusion-federation = { workspace = true }
 datafusion-table-providers = { workspace = true }
 db_connection_pool = { path = "../db_connection_pool" }
 delta_kernel = { workspace = true, optional = true }
-document_parse = { path = "../document_parse" }
+document_parse = { path = "../document_parse", optional = true }
 duckdb = { workspace = true, features = [
     "bundled",
     "r2d2",
@@ -58,10 +58,11 @@ graphql-parser.workspace = true
 hash-index = { path = "../hash-index", features = ["metrics"] }
 http.workspace = true
 httpdate.workspace = true
-iceberg.workspace = true
+iceberg = { workspace = true, optional = true }
 parquet = { workspace = true }
-iceberg-catalog-rest.workspace = true
-iceberg-datafusion.workspace = true
+iceberg-catalog-rest = { workspace = true, optional = true }
+iceberg-datafusion = { workspace = true, optional = true }
+iceberg-storage-opendal = { workspace = true, optional = true }
 imap = { workspace = true, optional = true }
 indexmap.workspace = true
 logos.workspace = true
@@ -135,7 +136,8 @@ dynamodb = [
     "dep:aws-smithy-async",
     "dep:dynamodb-streams",
 ]
-flightsql = []
+flight = []
+flightsql = ["flight"]
 imap = ["dep:charset", "dep:imap", "dep:mailparse"]
 kafka = ["dep:rdkafka"]
 mongodb = ["datafusion-table-providers/mongodb"]
@@ -154,7 +156,15 @@ postgres = [
 ]
 s3_vectors = ["dep:s3_vectors", "dep:s3_vectors_metadata_filter"]
 scylladb = ["dep:scylla", "datafusion-table-providers/federation"]
-sharepoint = ["dep:graph-rs-sdk"]
+document_parse = ["dep:document_parse"]
+sharepoint = ["dep:graph-rs-sdk", "document_parse"]
+spice_cloud = []
+iceberg = [
+    "dep:iceberg",
+    "dep:iceberg-catalog-rest",
+    "dep:iceberg-datafusion",
+    "dep:iceberg-storage-opendal",
+]
 snowflake = ["dep:snowflake-api", "datafusion-table-providers/federation"]
 spark_connect = ["dep:spark-connect-rs"]
 sqlite = [

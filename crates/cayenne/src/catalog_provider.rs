@@ -189,6 +189,13 @@ impl CayenneCatalogProvider {
             schemas: RwLock::new(HashMap::new()),
         };
 
+        provider
+            .refresh()
+            .await
+            .map_err(|e| Error::InvalidConfiguration {
+                message: format!("Failed to refresh Cayenne catalog: {e}"),
+            })?;
+
         Ok(provider)
     }
 
@@ -276,14 +283,27 @@ impl CatalogProvider for CayenneCatalogProvider {
     }
 
     fn schema(&self, name: &str) -> Option<Arc<dyn SchemaProvider>> {
-        self.schema_provider(name)
+        self.schema_provider(name).or_else(|| {
+            let schema = Arc::new(CayenneSchemaProvider::new_empty(
+                Arc::clone(&self.catalog),
+                name.to_string(),
+                Arc::clone(&self.runtime_env),
+            )) as Arc<dyn SchemaProvider>;
+            self.register_schema_provider(name, Arc::clone(&schema)).ok()?;
+            Some(schema)
+        })
     }
 
     fn register_schema(
         &self,
         name: &str,
-        schema: Arc<dyn SchemaProvider>,
+        _schema: Arc<dyn SchemaProvider>,
     ) -> DFResult<Option<Arc<dyn SchemaProvider>>> {
+        let schema = Arc::new(CayenneSchemaProvider::new_empty(
+            Arc::clone(&self.catalog),
+            name.to_string(),
+            Arc::clone(&self.runtime_env),
+        )) as Arc<dyn SchemaProvider>;
         self.register_schema_provider(name, schema)
     }
 }
